@@ -294,6 +294,9 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .rodape-col h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--texto); }
 .rodape a { text-decoration: none; transition: color .3s; }
 .rodape a:hover { color: var(--acento-claro); }
+.rodape-mapa { grid-column: 1 / -1; border-radius: 14px; overflow: hidden; border: 1px solid var(--linha); height: 300px; background: #1a1f1a; }
+.rodape-mapa iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(.25) contrast(1.05); }
+@media (max-width: 760px) { .rodape-mapa { height: 240px; } }
 .rodape-copy { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 13px; }
 
 /*  ── Reveal ────────────────────────────────────────────────────  */
