@@ -120,9 +120,15 @@
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
-  }), { threshold: 0.18 });
+  // Elements entering together (e.g. a row of service cards) pop in one after another
+  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
+    const el = e.target;
+    if (el.classList.contains("cartao")) {
+      el.style.setProperty("--atraso", `${i * 140}ms`);
+      setTimeout(() => el.style.setProperty("--atraso", "0ms"), i * 140 + 1800); // hover stays instant afterwards
+    }
+    el.classList.add("visto"); io.unobserve(el);
+  }), { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
