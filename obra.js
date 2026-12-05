@@ -23,20 +23,40 @@
     const usadas = new Set(projetos.flatMap((p) => p.categories || []));
     botoes.forEach((b) => { if (b.dataset.cat !== "all" && !usadas.has(b.dataset.cat)) b.hidden = true; });
 
-    const mostrar = (cat) => {
-      visiveis = cat === "all" ? projetos : projetos.filter((p) => (p.categories || []).includes(cat));
-      grade.innerHTML = visiveis.map((p, i) => `
+    // The grid shows the small "thumb" image (if given); the viewer opens the full "photo".
+    const item = (p, i) => `
         <button class="obra-item" type="button" data-i="${i}" aria-label="View photo: ${esc(p.title)}">
-          <img src="${esc(p.photo)}" alt="${esc(p.title)}${p.area ? ", " + esc(p.area) : ""}" loading="lazy" decoding="async"/>
+          <img src="${esc(p.thumb || p.photo)}" alt="${esc(p.title)}${p.area ? ", " + esc(p.area) : ""}" loading="lazy" decoding="async"/>
           <span class="obra-item-info">
             <strong>${esc(p.title)}</strong>
             <span>${esc([p.area, ...(p.categories || []).map((c) => NOMES[c] || c)].filter(Boolean).join(" · "))}</span>
           </span>
-        </button>`).join("");
-      contagem.textContent = `Showing ${visiveis.length} project${visiveis.length === 1 ? "" : "s"}`;
+        </button>`;
+    // Photos are added in batches so the page doesn't load hundreds of images at once
+    const LOTE = 24;
+    const mais = document.querySelector(".obra-mais");
+    let mostrados = 0;
+    const contar = () => {
+      contagem.textContent = mostrados < visiveis.length
+        ? `Showing ${mostrados} of ${visiveis.length} photos`
+        : `Showing ${visiveis.length} photo${visiveis.length === 1 ? "" : "s"}`;
+      if (mais) mais.hidden = mostrados >= visiveis.length;
+    };
+    const maisFotos = () => {
+      const fim = Math.min(mostrados + LOTE, visiveis.length);
+      grade.insertAdjacentHTML("beforeend", visiveis.slice(mostrados, fim).map((p, k) => item(p, mostrados + k)).join(""));
+      mostrados = fim;
+      contar();
+    };
+    const mostrar = (cat) => {
+      visiveis = cat === "all" ? projetos : projetos.filter((p) => (p.categories || []).includes(cat));
+      grade.innerHTML = "";
+      mostrados = 0;
+      maisFotos();
       botoes.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.cat === cat)));
     };
     botoes.forEach((b) => b.addEventListener("click", () => mostrar(b.dataset.cat)));
+    if (mais) mais.addEventListener("click", maisFotos);
     mostrar("all");
 
     /* ── Click-to-enlarge viewer ─────────────────────── */

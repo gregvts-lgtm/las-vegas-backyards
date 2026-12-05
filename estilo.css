@@ -393,6 +393,8 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .obra-item-info span { font-size: 12px; color: var(--verde); font-weight: 700; letter-spacing: .04em; }
 
 /* Empty state and call to action */
+.obra-mais-caixa { display: flex; justify-content: center; margin-top: 28px; }
+.obra-mais[hidden] { display: none; }
 .obra-vazio { max-width: 760px; }
 .obra-vazio h3 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; }
 .obra-vazio-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
