@@ -58,7 +58,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 }
 .topo.rolou { background: rgb(16 19 16 / .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--linha); }
 .marca { text-decoration: none; display: flex; align-items: center; flex-shrink: 0; }
-.marca-logo { height: 60px; width: auto; filter: drop-shadow(0 4px 14px rgb(0 0 0 / .45)); }
+.marca-logo { height: 72px; width: auto; filter: drop-shadow(0 4px 14px rgb(0 0 0 / .45)); }
 .menu { display: flex; gap: 26px; align-items: center; font-size: 14px; font-weight: 600; }
 .menu a { text-decoration: none; opacity: .85; transition: opacity .3s, color .3s; }
 .menu a:hover { opacity: 1; color: var(--acento-claro); }
@@ -66,7 +66,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .menu-cta { background: var(--acento); color: var(--acento-texto); padding: 11px 20px; border-radius: 999px; opacity: 1 !important; white-space: nowrap; }
 .menu-cta:hover { color: var(--acento-texto) !important; filter: brightness(1.08); }
 @media (max-width: 1080px) { .menu a:not(.menu-cta):not(.menu-tel) { display: none; } }
-@media (max-width: 760px) { .menu-tel { display: none; } .marca-logo { height: 50px; } .menu-cta { font-size: 13px; padding: 9px 14px; } }
+@media (max-width: 760px) { .menu-tel { display: none; } .marca-logo { height: 56px; } .menu-cta { font-size: 13px; padding: 9px 14px; } }
 
 /*  ── Cinematic opening ────────────────────────────────────────────  */
 .cine { position: relative; height: var(--altura, 400vh); }
@@ -287,7 +287,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 28px 48px;
   font-size: 14px; color: var(--texto-suave); padding: 36px;
 }
-.rodape-logo { height: 84px; width: auto; margin-bottom: 14px; }
+.rodape-logo { height: 110px; width: auto; margin-bottom: 14px; }
 .rodape-marca p { margin: 0 0 .6em; max-width: 42ch; }
 .licenca { font-size: 13px; color: var(--verde) !important; font-weight: 600; }
 .rodape-col { display: grid; gap: 8px; align-content: start; }
