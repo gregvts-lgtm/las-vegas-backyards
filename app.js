@@ -120,16 +120,20 @@
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 
-  // Elements entering together (e.g. a row of service cards) pop in one after another
-  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
-    const el = e.target;
-    if (el.classList.contains("cartao")) {
-      el.style.setProperty("--atraso", `${i * 140}ms`);
-      setTimeout(() => el.style.setProperty("--atraso", "0ms"), i * 140 + 1800); // hover stays instant afterwards
-    }
-    el.classList.add("visto"); io.unobserve(el);
-  }), { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
+  }), { threshold: 0.18 });
+  document.querySelectorAll(".revelar:not(.cartao)").forEach((el) => io.observe(el));
+
+  // Service cards: wait until a row is well into view (not just peeking at the bottom),
+  // then pop the cards in one after another so the movement is actually seen
+  const ioCartao = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
+    const el = e.target, atraso = i * 200;
+    el.style.setProperty("--atraso", `${atraso}ms`);
+    setTimeout(() => el.style.setProperty("--atraso", "0ms"), atraso + 2200); // hover stays instant afterwards
+    el.classList.add("visto"); ioCartao.unobserve(el);
+  }), { threshold: 0.45, rootMargin: "0px 0px -18% 0px" });
+  document.querySelectorAll(".cartao.revelar").forEach((el) => ioCartao.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /*  ── Text (SMS) links ─────────────────────────────────────────────────────  */
